@@ -32,11 +32,13 @@ export async function register(f: FormData) {
   await createSession(u._id);
   redirect("/dashboard");
 }
-export async function guestLogin() {
+export async function guestLogin(f: FormData) {
   await db();
-  const u: any = await User.findOneAndUpdate({ email: "guest@demo.test" }, { name: "Guest", role: "student", guest: true, passwordHash: "-" }, { upsert: true, new: true });
+  const role = s(f, "as") === "company" ? "company" : "student";
+  const email = role === "company" ? "guest-company@demo.test" : "guest@demo.test";
+  const u: any = await User.findOneAndUpdate({ email }, { name: role === "company" ? "Guest Company" : "Guest Job Seeker", role, guest: true, passwordHash: "-" }, { upsert: true, new: true });
   await createSession(u._id);
-  redirect("/opportunities");
+  redirect("/");
 }
 export async function logout() { await destroySession(); redirect("/"); }
 
