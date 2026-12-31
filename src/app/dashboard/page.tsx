@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { Application, Post, User } from "@/lib/models";
-import { Feed, Invite, MentorRequest, Practice, Progress } from "@/lib/social";
+import { Evidence, Feed, Invite, MentorRequest, Practice, Progress } from "@/lib/social";
 import { learningOrder, matchScore, SKILLS } from "@/lib/match";
 import { approve, createPost, setStatus } from "../actions";
 
@@ -47,6 +47,7 @@ export default async function Dashboard({ searchParams }: any) {
   if (u.role !== "company") return <>{head}<a className="btn" href="/mentors">Open mentor requests</a></>;
   const posts: any[] = await Post.find({ company: u._id }).sort({ createdAt: -1 }).lean();
   const apps: any[] = await Application.find({ company: u._id }).populate("student", "name").lean();
+  const links: any[] = await Evidence.find({ student: { $in: apps.map((a) => a.student?._id) } }).lean();
   return <>{head}<p>{u.approved ? "Verified" : "Unverified"} business. {posts.length} posts, {posts.filter((p) => p.deadline > new Date()).length} open, {apps.length} applications.</p>
     <form action={createPost} className="card grid gap-3 sm:grid-cols-2"><h2 className="text-lg font-semibold sm:col-span-2">Post Opportunity</h2>
       <input name="title" placeholder="Title" required /><select name="type"><option>Internship</option><option>Part-time</option><option>Paid Task</option></select>
@@ -58,9 +59,12 @@ export default async function Dashboard({ searchParams }: any) {
       <button className="btn">Publish</button></form>
     {posts.map((p) => <section key={String(p._id)} className="card space-y-2"><h3 className="font-semibold">{p.title} ({p.type}, {p.deadline > new Date() ? "Open" : "Closed"})</h3>
       <p>Deadline: {p.deadline.toLocaleString("en-GB", { timeZone: "Asia/Dhaka" })}</p>
-      {apps.filter((a) => String(a.post) === String(p._id)).map((a) => <form action={setStatus} key={String(a._id)} className="flex flex-wrap items-center gap-3 border-t pt-2">
-        <span className="mr-auto">{a.student?.name}: {a.skills.map((x: any) => `${x.name} (${x.level})`).join(", ")}. <b>{a.status}</b></span>
-        <a className="text-blue-600 underline" href={`/api/cv/${a.cvId}`}>Open CV</a><input type="hidden" name="id" value={String(a._id)} />
-        <button name="status" value="Shortlisted" className="btn">Shortlist</button><button name="status" value="Rejected" className="cursor-pointer">Reject</button></form>)}
+      {apps.filter((a) => String(a.post) === String(p._id)).map((a) => { const m = matchScore(p.core, p.bonus, a.skills.map((x: any) => x.name)); return <form action={setStatus} key={String(a._id)} className="space-y-1 border-t pt-3">
+        <p><b>{a.student?.name}</b>: {a.status}. Match {m.score ?? "N/A"}{m.score !== null && "%"} (guidance only)</p>
+        <p>Applied: {a.createdAt.toLocaleString("en-GB", { timeZone: "Asia/Dhaka" })}</p>
+        <p>{a.skills.map((x: any) => `${x.name}: ${x.level}`).join(", ")}</p><p className="text-amber-700">Missing: {[...m.missingCore, ...m.missingBonus].join(", ") || "none"}</p>
+        {links.filter((l) => String(l.student) === String(a.student?._id) && a.skills.some((x: any) => x.name === l.skill)).map((l) => <a key={String(l._id)} className="mr-3 underline" href={l.link} target="_blank" rel="noreferrer">{l.skill} link</a>)}
+        <div className="flex flex-wrap gap-3"><a className="underline" href={`/api/cv/${a.cvId}`}>Open CV</a><input type="hidden" name="id" value={String(a._id)} />
+        <button name="status" value="Shortlisted" className="btn">Shortlist</button><button name="status" value="Rejected" className="cursor-pointer">Reject</button></div></form>; })}
     </section>)}</>;
 }

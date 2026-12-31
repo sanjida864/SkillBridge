@@ -1,0 +1,13 @@
+# Manual test on the live site (tick each)
+- [ ] /api/seed?key=... returns ok; wrong key returns Forbidden
+- [ ] Company posts with pay; past deadline is rejected
+- [ ] Student uploads a PDF CV, confirms skills, sees match score
+- [ ] What-if changes the score; saved skills stay the same
+- [ ] Apply works; second apply is blocked
+- [ ] Company sees applicant, opens CV, shortlists; student sees status
+- [ ] Student cannot open a company's dashboard data; another account cannot open the CV link
+- [ ] AI Match Making finds Rafi Hasan (fictional); hidden students never appear
+- [ ] Interview feedback works with and without ANTHROPIC_API_KEY
+- [ ] Feed post, comment, save, report; admin hides it
+- [ ] Mentor accepts, then chat works; block removes it
+- [ ] Phone and laptop: no sideways scrolling; বাংলা switch works

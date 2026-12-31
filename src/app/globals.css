@@ -19,3 +19,19 @@ input[type=radio]{width:auto}
 fieldset{min-width:0}
 main .card a.underline{color:#1d4ed8}
 @media (max-width:640px){main .btn{width:100%;text-align:center}main .card{padding:16px}}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a,button,input,select,textarea{transition:background-color .18s,border-color .18s,box-shadow .18s,transform .12s,opacity .18s;touch-action:manipulation}
+button:active,a.btn:active{transform:scale(.97)}
+input:not([type=checkbox],[type=radio]):focus,select:focus,textarea:focus{border-color:#2563EB;box-shadow:0 0 0 4px #2563eb22;outline:none}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #2563EB}
+main>*{animation:none}
+.page>*{animation:in .28s ease-out both}
+.page>*:nth-child(2){animation-delay:40ms}.page>*:nth-child(3){animation-delay:80ms}.page>*:nth-child(n+4){animation-delay:110ms}
+@media (hover:hover){main a.card:hover,main article:hover{box-shadow:0 14px 32px -18px #0f172a55;border-color:#bfdbfe}}
+main p[role=status].card{border-left:4px solid #2563EB;background:#eff6ff}
+main p[role=alert].card{border-left:4px solid #b45309;background:#fffbeb}
+[aria-busy=true]{opacity:.6;pointer-events:none;cursor:wait}
+[aria-busy=true]::after{content:"";display:inline-block;width:.9em;height:.9em;margin-left:.5em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-.1em}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{animation:none!important;transition:none!important}}

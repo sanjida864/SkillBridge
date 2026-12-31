@@ -10,7 +10,12 @@ export async function searchWords(q: string) {
     const text: string = data.content?.find((c: any) => c.type === "text")?.text ?? "";
     if (res.ok && text) return { ai: true, words: text.toLowerCase().split(",").map((x) => x.trim()).filter(Boolean) };
   } catch {}
-  const stop = ["need", "want", "expert", "person", "someone", "with", "for", "the", "who", "looking", "specialist", "find"];
-  const words = q.toLowerCase().split(/[^a-z0-9.+#]+/).filter((x) => x.length > 2 && !stop.includes(x));
+  const stop = ["need", "want", "expert", "person", "someone", "with", "for", "the", "who", "looking", "and", "knows", "know", "fits", "can", "specialist", "find"];
+  const words = q.toLowerCase().split(/[^a-z0-9.+#]+/).map((x) => x.replace(/^\.+|\.+$/g, "")).filter((x) => x.length > 2 && !stop.includes(x));
   return { ai: false, words: [...new Set([...skillsInText(q).map((x) => x.toLowerCase()), ...words])] };
+}
+
+/** Whole-word matching, so "java" does not match "javascript". */
+export function keywordHits(words: string[], text: string) {
+  return words.filter((w) => new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-z0-9+#])`, "i").test(text));
 }
