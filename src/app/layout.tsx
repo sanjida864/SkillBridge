@@ -5,6 +5,7 @@ import { logout } from "./actions";
 import { cookies } from "next/headers";
 import Bangla from "@/components/Bangla";
 import Shell from "@/components/Shell";
+import Chat from "@/components/Chat";
 export const metadata = { title: "SkillBridge" };
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const u = await currentUser();
@@ -21,5 +22,6 @@ export default async function Layout({ children }: { children: React.ReactNode }
       <a href={`/api/lang?v=${bn ? "en" : "bn"}`}>{bn ? "EN" : "বাংলা"}</a>
       {u ? <><span className="hidden rounded-full bg-blue-50 px-3 py-1 text-blue-700 sm:inline">{u.name}</span><form action={logout}><button className="cursor-pointer">Logout</button></form></>
         : <><Link href="/login/company"><span className="sm:hidden">Company</span><span className="hidden sm:inline">Company Login</span></Link><Link href="/login/student" className="btn">Student<span className="hidden sm:inline"> Login</span></Link></>}</>}>{children}</Shell>
+    <Chat />
   </body></html>);
 }

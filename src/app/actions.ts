@@ -32,6 +32,12 @@ export async function register(f: FormData) {
   await createSession(u._id);
   redirect("/dashboard");
 }
+export async function guestLogin() {
+  await db();
+  const u: any = await User.findOneAndUpdate({ email: "guest@demo.test" }, { name: "Guest", role: "student", guest: true, passwordHash: "-" }, { upsert: true, new: true });
+  await createSession(u._id);
+  redirect("/opportunities");
+}
 export async function logout() { await destroySession(); redirect("/"); }
 
 export async function createPost(f: FormData) {
@@ -103,7 +109,16 @@ export async function feedAction(f: FormData) {
   const u = await requireRole("student", "company", "mentor", "admin");
   if (!(await rateLimit(`feed:${u._id}`, 60))) fail("/feed", "Slow down and try again later.");
   const op = s(f, "op"), id = s(f, "id"), text = s(f, "text").slice(0, 1000);
-  if (op === "post" && text) await Feed.create({ author: u._id, kind: s(f, "kind"), content: text, skill: s(f, "skill"), district: s(f, "district"), remote: !!f.get("remote"), women: !!f.get("women") });
+  let image = "";
+  const file = f.get("image") as File | null;
+  if (op === "post" && file?.size) {
+    if (file.size > 1_000_000) fail("/feed", "Picture must be under 1 MB.");
+    const data = Buffer.from(await file.arrayBuffer()), head = data.subarray(0, 12).toString("hex");
+    const type = head.startsWith("ffd8ff") ? "jpeg" : head.startsWith("89504e47") ? "png" : head.startsWith("52494646") && head.endsWith("57454250") ? "webp" : "";
+    if (!type) fail("/feed", "Only JPG, PNG or WEBP pictures are allowed.");
+    image = `data:image/${type};base64,${data.toString("base64")}`;
+  }
+  if (op === "post" && text) await Feed.create({ image, author: u._id, kind: s(f, "kind"), content: text, skill: s(f, "skill"), district: s(f, "district"), remote: !!f.get("remote"), women: !!f.get("women") });
   if (op === "save") await Feed.updateOne({ _id: id }, { $addToSet: { saves: u._id } });
   if (op === "like") await Feed.updateOne({ _id: id }, { $addToSet: { likes: u._id } });
   if (op === "comment" && text) await Feed.updateOne({ _id: id }, { $push: { comments: { name: u.name, text } } });

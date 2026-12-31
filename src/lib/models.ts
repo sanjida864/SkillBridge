@@ -6,7 +6,7 @@ const id = Schema.Types.ObjectId;
 export const User = make("User", new Schema({
   name: String, email: { type: String, unique: true, lowercase: true }, passwordHash: String,
   role: { type: String, enum: ["student", "company", "mentor", "admin"] },
-  approved: { type: Boolean, default: false }, skills: [String], cvId: { type: id, ref: "Cv" }, district: String,
+  approved: { type: Boolean, default: false }, skills: [String], cvId: { type: id, ref: "Cv" }, district: String, guest: Boolean,
 }, { timestamps: true }));
 
 export const Post = make("Post", new Schema({

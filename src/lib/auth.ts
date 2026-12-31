@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "./db";
 import { Limit, Session, User } from "./models";
@@ -31,6 +31,7 @@ export async function currentUser(): Promise<any> {
 export async function requireRole(...roles: string[]) {
   const u = await currentUser();
   if (!u) redirect(`/login/${roles[0] ?? "student"}`);
+  if (u.guest && (await headers()).get("x-method") === "POST") redirect(`/login/student?e=${encodeURIComponent("Guest mode is view only. Create an account to do this.")}`);
   if (roles.length && !roles.includes(u.role)) redirect("/dashboard");
   return u;
 }
