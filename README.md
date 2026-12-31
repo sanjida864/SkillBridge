@@ -1,7 +1,7 @@
 # SkillBridge
 
 ## Setup
-1. Copy the `src` folder and this README into your project (next to src/lib).
+1. Install Node.js 20 or newer.
 2. MongoDB Atlas: create a cluster and user, allow network access 0.0.0.0/0, copy the URI with `/skillbridge`.
 3. Set MONGODB_URI, SEED_KEY, DEMO_PASSWORD (8+), ADMIN_PASSWORD (12+) in `.env.local` and in Vercel.
 4. `npm install && npm run build`, push to GitHub, import in Vercel.
