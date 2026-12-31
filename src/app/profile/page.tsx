@@ -1,3 +1,4 @@
+import InApp from "@/components/InApp";
 import { requireRole } from "@/lib/auth";
 import { SKILLS } from "@/lib/match";
 import { Evidence } from "@/lib/social";
@@ -9,8 +10,10 @@ export default async function Profile({ searchParams }: any) {
   const proof: any[] = await Evidence.find({ student: u._id }).lean();
   const cv: any = u.cvId ? await Cv.findById(u.cvId).select("filename").lean() : null;
   return <><h1 className="text-2xl font-bold">Profile / CV</h1>{e && <p role="status" className="card">{e}</p>}
+    <p className="text-sm">Signed in as <b>{u.email}</b></p>
+    <InApp />
     <form action={uploadCv} className="card space-y-3"><p>{cv ? <>✅ Saved CV: <b>{cv.filename}</b> <a className="underline" href={`/api/cv/${u.cvId}`}>Download</a></> : "No CV yet."}</p>
-      <input type="file" name="cv" accept="application/pdf" required />
+      <input type="file" name="cv" accept=".pdf,application/pdf" required />
       <label className="block"><input type="checkbox" name="consent" required /> Save my CV. It is shared only with companies I apply to.</label>
       <button className="btn">Upload CV</button></form>
     <form id="skills" key={(u.skills ?? []).join()} action={saveSkills} className="card space-y-3"><h2 className="font-semibold">Confirm your skills</h2>
