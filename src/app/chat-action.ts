@@ -20,7 +20,7 @@ async function aiSkills(q: string) {
 export async function matchChat(message: string, gender = "", age = 0) {
   const u = await currentUser(), q = String(message).slice(0, 500), bn = /[\u0980-\u09FF]/.test(q);
   if (!(await rateLimit(`chat:${u?._id ?? "anon"}`, 60))) return { text: bn ? "একটু পরে আবার চেষ্টা করুন।" : "Too many messages. Try later.", jobs: [] };
-  const ai = u && !u.guest ? await aiSkills(q) : null;
+  const ai = u ? await aiSkills(q) : null;
   const have = [...new Set([...(ai ?? skillsInText(q)), ...(u?.skills ?? [])])] as string[];
   if (!have.length) return { text: bn ? "আপনি কোন কোন skill পারেন? ইংরেজি নামে লিখুন, যেমন: HTML, CSS, Excel" : "Which skills do you have? For example: HTML, CSS, Excel", jobs: [] };
   await demoPeople();

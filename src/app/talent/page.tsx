@@ -30,12 +30,12 @@ export default async function Finder({ searchParams }: any) {
       <p className="w-fit rounded-2xl bg-white/10 p-3">{company ? "Tell me who you need, for example: environmental science expert." : "What do you want to learn?"}</p>
       {q && <p className="ml-auto w-fit rounded-2xl bg-blue-600 p-3">{q}</p>}
       {q && <p className="w-fit rounded-2xl bg-white/10 p-3">{note || (found.length ? `${found.length} suggestion(s). ${ai ? "AI read your request; ranking is by keyword rules." : "Matched by keyword rules."} You decide.` : "No match yet. Try other words.")}</p>}
-      {found.map((x) => <article key={x.id} className="space-y-2 rounded-2xl bg-white p-4 text-slate-900"><h2 className="font-semibold">{x.name}</h2><p>{x.about}</p>
+      {found.map((x) => <article key={x.id} className="space-y-2 rounded-2xl bg-white p-4 text-slate-900"><h2 className="font-semibold">{company ? <a className="underline" href={`/talent/${x.id}`}>{x.name}</a> : x.name}</h2><p>{x.about}</p>
         <p>{x.skills.map((k: string) => `${k} (${x.proof.includes(k) ? "Evidence added" : "Claimed"})`).join(", ")}</p><p className="text-green-700">Matched: {x.hits.join(", ")}</p>
         {company ? posts.length ? <form action={invite} className="flex flex-wrap gap-2"><input type="hidden" name="student" value={x.id} /><select name="post" aria-label="Post" className="!w-auto">{posts.map((p) => <option key={String(p._id)} value={String(p._id)}>{p.title}</option>)}</select><button className="btn">Invite to apply</button></form> : <a className="underline" href="/dashboard">Publish a post to invite</a>
           : <a className="btn" href="/mentors">Request a session</a>}</article>)}
       <form className="flex gap-2"><input name="q" required aria-label="Your request" placeholder="Type your request" className="text-slate-900" /><button className="btn">Send</button></form></section>
     {!company && <form action={saveTalent} className="card space-y-3"><h2 className="font-semibold">Let companies find me (optional)</h2>
       <input name="headline" placeholder="Your field, e.g. Environmental science, water testing" defaultValue={mine?.headline} />
-      <label className="block"><input type="checkbox" name="visible" defaultChecked={mine?.visible} /> Show my name, field and skills to companies. My CV is shared only if I apply.</label><button className="btn">Save</button></form>}</>;
+      <label className="block"><input type="checkbox" name="visible" defaultChecked={mine?.visible} /> Show my name, field, skills, evidence and certificates to companies. My CV is shared only if I apply.</label><button className="btn">Save</button></form>}</>;
 }
