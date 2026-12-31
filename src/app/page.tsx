@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ModeButton from "@/components/ModeButton";
+import HomeStats from "@/components/HomeStats";
 import { currentUser } from "@/lib/auth";
 import { guestLogin } from "./actions";
 
@@ -38,5 +39,6 @@ export default async function Home() {
         {u && <Link className="px-3 py-2.5 text-center underline" href="/dashboard">My Dashboard</Link>}</div></section>
     <h2 className="text-lg font-semibold">How It Works</h2>
     <div className="grid gap-3 sm:grid-cols-3">{m.cards.map(([title, text, href]) => <Link key={title} href={href} className="card block transition hover:-translate-y-1"><h3 className="font-semibold">{title} →</h3><p>{text}</p></Link>)}</div>
+    <HomeStats role={role} />
   </div>;
 }

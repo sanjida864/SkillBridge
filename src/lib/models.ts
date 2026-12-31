@@ -7,6 +7,7 @@ export const User = make("User", new Schema({
   name: String, email: { type: String, unique: true, lowercase: true }, passwordHash: String,
   role: { type: String, enum: ["student", "company", "mentor", "admin"] },
   approved: { type: Boolean, default: false }, skills: [String], cvId: { type: id, ref: "Cv" }, district: String, guest: Boolean, sample: Boolean, gender: String, age: Number,
+  photo: String, bio: String, phone: String, education: String, work: String, website: String,
 }, { timestamps: true }));
 
 export const Post = make("Post", new Schema({

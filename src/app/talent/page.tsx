@@ -37,5 +37,5 @@ export default async function Finder({ searchParams }: any) {
       <form className="flex gap-2"><input name="q" required aria-label="Your request" placeholder="Type your request" className="text-slate-900" /><button className="btn">Send</button></form></section>
     {!company && <form action={saveTalent} className="card space-y-3"><h2 className="font-semibold">Let companies find me (optional)</h2>
       <input name="headline" placeholder="Your field, e.g. Environmental science, water testing" defaultValue={mine?.headline} />
-      <label className="block"><input type="checkbox" name="visible" defaultChecked={mine?.visible} /> Show my name, field, skills, evidence and certificates to companies. My CV is shared only if I apply.</label><button className="btn">Save</button></form>}</>;
+      <label className="block"><input type="checkbox" name="visible" defaultChecked={mine?.visible} /> Show my name, photo, about, education, work, link, skills, evidence, certificates and verification score to companies. My CV is shared only if I apply.</label><button className="btn">Save</button></form>}</>;
 }
