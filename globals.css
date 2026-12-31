@@ -1,0 +1,21 @@
+@import "tailwindcss";
+body{background:#F8FAFC;color:#0F172A;font-family:system-ui,"Noto Sans Bengali",sans-serif;line-height:1.6}
+h1{letter-spacing:-.02em}
+input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;background:#fff}
+input[type=checkbox]{width:auto;accent-color:#2563EB}
+:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+@utility btn{display:inline-block;width:fit-content;background:#2563EB;color:#fff;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;transition:background .15s;&:hover{background:#1d4ed8}}
+@utility card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px}
+body{background:#f4f6fb}
+h1{font-size:1.6rem!important}
+main .card{box-shadow:0 1px 2px #0f172a0d,0 8px 24px -16px #0f172a26}
+main>*{animation:in .25s ease-out both}
+button,a.btn{min-height:42px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+main{overflow-wrap:anywhere;padding-bottom:6rem!important}
+input,select,textarea{max-width:100%;min-width:0;font-size:16px}
+input[type=radio]{width:auto}
+fieldset{min-width:0}
+main .card a.underline{color:#1d4ed8}
+@media (max-width:640px){main .btn{width:100%;text-align:center}main .card{padding:16px}}
