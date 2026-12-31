@@ -73,7 +73,7 @@ export async function uploadCv(f: FormData) {
 export async function saveSkills(f: FormData) {
   const u = await requireRole("student");
   await User.updateOne({ _id: u._id }, { skills: skills(f, "skills") });
-  fail("/profile", "Skills saved as Claimed.");
+  redirect("/profile?saved=1#skills");
 }
 export async function apply(f: FormData) {
   const u = await requireRole("student");

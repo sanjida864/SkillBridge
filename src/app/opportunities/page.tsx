@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { demoPeople } from "@/lib/demo";
 import { db } from "@/lib/db";
 import { Post } from "@/lib/models";
 import { SKILLS } from "@/lib/match";
@@ -13,6 +14,7 @@ export default async function Explore({ searchParams }: any) {
   if (district) where.district = new RegExp(esc(district), "i");
   if (remote) where.workType = "Remote";
   await db();
+  await demoPeople();
   const posts: any[] = await Post.find(where).populate("company", "name approved").sort({ deadline: -1 }).limit(50).lean();
   return <><h1 className="text-2xl font-bold">Opportunities</h1>
     <form className="card grid gap-3 sm:grid-cols-3"><input name="q" placeholder="Search title" defaultValue={q} />

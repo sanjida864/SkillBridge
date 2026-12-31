@@ -20,7 +20,7 @@ export default async function Finder({ searchParams }: any) {
       const names: any[] = await User.find({ _id: { $in: ok } }).select("name").lean();
       found = rows.map((r) => ({ id: String(r.user), name: names.find((n) => String(n._id) === String(r.user))?.name, about: r.expertise, skills: [], hits: rank(r.expertise ?? "") }));
     }
-    found = found.filter((x) => x.hits.length).sort((a, b) => b.hits.length - a.hits.length).slice(0, 5);
+    found = found.filter((x) => x.hits.length).sort((a, b) => b.hits.length - a.hits.length).slice(0, 3);
     for (const x of found) x.proof = await Evidence.find({ student: x.id }).distinct("skill");
   }
   const posts: any[] = company ? await Post.find({ company: u._id, deadline: { $gt: new Date() } }).select("title").lean() : [];
