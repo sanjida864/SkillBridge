@@ -11,7 +11,7 @@ export default async function Match({ params, searchParams }: any) {
   if (!p) notFound();
   const have: string[] = [...(u.skills ?? [])], m = matchScore(p.core, p.bonus, have), open = p.deadline > new Date();
   const count = await Promise.all(learningOrder(p.core, p.bonus, have).map(async (g) => ({ ...g, n: await Post.countDocuments({ deadline: { $gt: new Date() }, $or: [{ core: g.skill }, { bonus: g.skill }] }) })));
-  return <><h1 className="text-2xl font-bold">{p.title}</h1>{e && <p role="alert" className="card">{e}</p>}<p className="whitespace-pre-line">{p.description}</p>
+  return <><h1 className="text-2xl font-bold">{p.title}</h1>{e && <p role="alert" className="card">{e}</p>}<p className="whitespace-pre-line">{p.description}</p><p>Gender: {p.gender ?? "Any"}, Age: {p.minAge ?? 18}–{p.maxAge ?? 60}</p>
     <div className="card flex flex-wrap items-center gap-6">
       <div className="grid size-28 place-items-center rounded-full" style={{ background: `conic-gradient(#2563EB ${m.score ?? 0}%, #e2e8f0 0)` }}><span className="grid size-22 place-items-center rounded-full bg-white text-2xl font-bold">{m.score === null ? "N/A" : `${m.score}%`}</span></div>
       <div><p className="text-green-700">Matched: {[...m.matchedCore, ...m.matchedBonus].map((x) => `${x}`).join(", ") || "none"}</p>

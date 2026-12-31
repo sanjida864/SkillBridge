@@ -24,6 +24,7 @@ export default async function Explore({ searchParams }: any) {
       <p>{p.company?.name}: {p.company?.approved ? "✓ Verified" : "Unverified"}</p>
       <p>{p.type}, {p.pay ? `৳${p.pay}` : "Unpaid"}, {p.district}, {p.workType}</p>
       <p>Deadline: {p.deadline.toLocaleDateString("en-GB", { timeZone: "Asia/Dhaka" })} ({p.deadline > new Date() ? "Open" : "Closed"})</p>
+      <p>Gender: {p.gender ?? "Any"}, Age: {p.minAge ?? 18}–{p.maxAge ?? 60}</p>
       <p>Core: {p.core.join(", ")}<br />Bonus: {p.bonus.join(", ") || "none"}</p>
       <Link className="btn" href={`/match/${p._id}`}>Check Match</Link></article>)}</div>
     {!posts.length && <p className="card">No results. Clear the filters and try again.</p>}</>;

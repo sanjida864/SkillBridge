@@ -6,12 +6,12 @@ const id = Schema.Types.ObjectId;
 export const User = make("User", new Schema({
   name: String, email: { type: String, unique: true, lowercase: true }, passwordHash: String,
   role: { type: String, enum: ["student", "company", "mentor", "admin"] },
-  approved: { type: Boolean, default: false }, skills: [String], cvId: { type: id, ref: "Cv" }, district: String, guest: Boolean,
+  approved: { type: Boolean, default: false }, skills: [String], cvId: { type: id, ref: "Cv" }, district: String, guest: Boolean, sample: Boolean,
 }, { timestamps: true }));
 
 export const Post = make("Post", new Schema({
   company: { type: id, ref: "User", index: true }, title: String, description: String, type: String, pay: Number,
-  duration: String, district: String, workType: String, core: [String], bonus: [String], positions: Number,
+  duration: String, district: String, workType: String, core: [String], bonus: [String], positions: Number, gender: String, minAge: Number, maxAge: Number,
   deadline: { type: Date, index: true }, sample: Boolean,
 }, { timestamps: true }));
 

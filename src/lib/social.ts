@@ -3,7 +3,7 @@ const make = (n: string, s: Schema): mongoose.Model<any> => mongoose.models[n] |
 export const Feed = make("Feed", new Schema({ author: { type: Schema.Types.ObjectId, ref: "User" }, kind: String, content: String, image: String,
   likes: [Schema.Types.ObjectId], saves: [Schema.Types.ObjectId], skill: String, district: String, remote: Boolean, women: Boolean, reports: [Schema.Types.ObjectId], hidden: { type: Boolean, default: false },
   comments: [{ name: String, text: String }] }, { timestamps: true }));
-export const Evidence = make("Evidence", new Schema({ student: Schema.Types.ObjectId, skill: String, link: String, note: String }, { timestamps: true }));
+export const Evidence = make("Evidence", new Schema({ student: Schema.Types.ObjectId, skill: String, link: String, note: String, file: String }, { timestamps: true }));
 const id = Schema.Types.ObjectId;
 export const Progress = make("Progress", new Schema({ student: id, skill: String, done: [String] }));
 export const Attempt = make("Attempt", new Schema({ student: id, skill: String, score: Number, passed: Boolean }, { timestamps: true }));

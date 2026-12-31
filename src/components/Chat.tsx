@@ -23,6 +23,6 @@ export default function Chat() {
         {m.jobs?.map((j) => <Link key={j.id} href={`/match/${j.id}`} className="block text-blue-700 underline">{j.title} ({j.score}%)</Link>)}</div>)}</div>
       <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder="HTML, CSS, remote..." aria-label="Message" />
       <button className="btn" onClick={send} disabled={busy}>{busy ? "..." : "Send"}</button></section>}
-    <button className="cursor-pointer rounded-full bg-blue-600 px-5 py-3 font-semibold text-white shadow-lg" onClick={() => setOpen(!open)}>{open ? "✕ Close" : "💬 Match Chat"}</button>
+    <button className="cursor-pointer rounded-full bg-blue-600 px-5 py-3 font-semibold text-white shadow-lg" onClick={() => setOpen(!open)}>{open ? "✕" : <>💬<span className="hidden sm:inline"> Match Chat</span></>}</button>
   </div>;
 }

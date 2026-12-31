@@ -3,6 +3,8 @@ import { requireRole } from "@/lib/auth";
 import { Application, Post, User } from "@/lib/models";
 import { Feed, Invite, MentorRequest, Practice, Progress } from "@/lib/social";
 import { learningOrder, matchScore, SKILLS } from "@/lib/match";
+import { demoPeople } from "@/lib/demo";
+import { Talent } from "@/lib/social";
 import { approve, createPost, setStatus } from "../actions";
 
 export default async function Dashboard({ searchParams }: any) {
@@ -47,13 +49,18 @@ export default async function Dashboard({ searchParams }: any) {
   if (u.role !== "company") return <>{head}<a className="btn" href="/mentors">Open mentor requests</a></>;
   const posts: any[] = await Post.find({ company: u._id }).sort({ createdAt: -1 }).lean();
   const apps: any[] = await Application.find({ company: u._id }).populate("student", "name").lean();
-  return <>{head}<p>{u.approved ? "Verified" : "Unverified"} business. {posts.length} posts, {posts.filter((p) => p.deadline > new Date()).length} open, {apps.length} applications.</p>
+  await demoPeople();
+  const rows: any[] = await Talent.find({ visible: true }).populate("user", "name skills sample").limit(100).lean();
+  const people = rows.filter((r) => r.user && (!u.guest || r.user.sample)).slice(0, 12);
+  return <>{head}<section className="space-y-3"><h2 className="text-lg font-semibold">Candidates</h2><div className="grid gap-3 sm:grid-cols-2">{people.map((r) => <div key={String(r._id)} className="card"><h3 className="font-semibold">{r.user.name}</h3><p>{r.headline}</p><p className="text-blue-700">{r.user.skills.join(", ")}</p></div>)}</div></section><p>{u.approved ? "Verified" : "Unverified"} business. {posts.length} posts, {posts.filter((p) => p.deadline > new Date()).length} open, {apps.length} applications.</p>
     <form action={createPost} className="card grid gap-3 sm:grid-cols-2"><h2 className="text-lg font-semibold sm:col-span-2">Post Opportunity</h2>
-      <input name="title" placeholder="Title" required /><select name="type"><option>Internship</option><option>Part-time</option><option>Paid Task</option></select>
+      <input name="title" placeholder="Position name, e.g. Web Developer" required /><select name="type"><option>Internship</option><option>Part-time</option><option>Paid Task</option></select>
       <textarea name="description" placeholder="Description" required className="sm:col-span-2" />
       <input name="pay" type="number" min="0" placeholder="Pay in BDT (0 = unpaid internship)" required /><input name="duration" placeholder="Duration" required />
       <input name="district" placeholder="District" required /><select name="workType"><option>Remote</option><option>On-site</option><option>Hybrid</option></select>
-      <input name="positions" type="number" min="1" placeholder="Positions" required /><label>Deadline (Asia/Dhaka)<input name="deadline" type="datetime-local" required /></label>
+      <input name="positions" type="number" min="1" placeholder="How many people needed (e.g. 2)" required />
+      <label>Gender<select name="gender"><option value="Any">Any (male or female)</option><option>Female</option><option>Male</option></select></label>
+      <div className="grid grid-cols-2 gap-3"><label>Min age<input name="minAge" type="number" min="18" defaultValue={18} /></label><label>Max age<input name="maxAge" type="number" min="18" defaultValue={35} /></label></div><label>Deadline (Asia/Dhaka)<input name="deadline" type="datetime-local" required /></label>
       {["core", "bonus"].map((k) => <fieldset key={k}><legend className="font-semibold capitalize">{k} skills</legend>{SKILLS.map((x) => <label key={x} className="mr-3 inline-block"><input type="checkbox" name={k} value={x} /> {x}</label>)}</fieldset>)}
       <button className="btn">Publish</button></form>
     {posts.map((p) => <section key={String(p._id)} className="card space-y-2"><h3 className="font-semibold">{p.title} ({p.type}, {p.deadline > new Date() ? "Open" : "Closed"})</h3>

@@ -50,7 +50,10 @@ export async function createPost(f: FormData) {
     !Number.isInteger(positions) || positions < 1 || !(deadline.getTime() > Date.now()) ||
     !(pay >= 0) || (type !== "Internship" && pay <= 0))
     fail("/dashboard", "Check all fields: paid work needs pay, deadline must be in the future, pick a core skill.");
-  await Post.create({ company: u._id, type, pay, positions, deadline, title: s(f, "title"), description: s(f, "description"),
+  const gender = ["Male", "Female"].includes(s(f, "gender")) ? s(f, "gender") : "Any";
+  const minAge = Number(s(f, "minAge")) || 18, maxAge = Number(s(f, "maxAge")) || 60;
+  if (minAge < 18 || maxAge < minAge) fail("/dashboard", "Age must be 18 or more, and maximum cannot be below minimum.");
+  await Post.create({ gender, minAge, maxAge, company: u._id, type, pay, positions, deadline, title: s(f, "title"), description: s(f, "description"),
     district: s(f, "district"), duration: s(f, "duration"), workType: s(f, "workType"), core: skills(f, "core"), bonus: skills(f, "bonus") });
   fail("/dashboard", "Published.");
 }
@@ -103,8 +106,17 @@ export async function approve(f: FormData) {
 export async function addEvidence(f: FormData) {
   const u = await requireRole("student");
   const skill = s(f, "skill"), link = s(f, "link"), note = s(f, "note").slice(0, 500);
-  if (!u.skills?.includes(skill) || !/^https:\/\/\S+$/.test(link) || !note) fail("/profile", "Pick a saved skill, use an HTTPS link and describe your contribution.");
-  await Evidence.create({ student: u._id, skill, link, note });
+  const up = f.get("file") as File | null;
+  let file = "";
+  if (up?.size) {
+    if (up.size > 1_000_000) fail("/profile", "File must be under 1 MB.");
+    const data = Buffer.from(await up.arrayBuffer()), head = data.subarray(0, 5).toString("hex");
+    const type = head.startsWith("ffd8ff") ? "image/jpeg" : head.startsWith("89504e47") ? "image/png" : head === "255044462d" ? "application/pdf" : "";
+    if (!type) fail("/profile", "Only JPG, PNG or PDF files are allowed.");
+    file = `data:${type};base64,${data.toString("base64")}`;
+  }
+  if (!u.skills?.includes(skill) || !note || (link ? !/^https:\/\/\S+$/.test(link) : !file)) fail("/profile", "Pick a saved skill, add an HTTPS link or a file, and describe your contribution.");
+  await Evidence.create({ student: u._id, skill, link, note, file });
   fail("/profile", "Evidence added. A link does not prove authorship.");
 }
 export async function feedAction(f: FormData) {

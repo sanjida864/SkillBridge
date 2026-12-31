@@ -19,3 +19,4 @@ input[type=radio]{width:auto}
 fieldset{min-width:0}
 main .card a.underline{color:#1d4ed8}
 @media (max-width:640px){main .btn{width:100%;text-align:center}main .card{padding:16px}}
+@media (max-width:640px){html{font-size:14px}h1{font-size:1.35rem!important}}

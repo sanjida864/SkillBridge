@@ -12,8 +12,8 @@ export default async function Finder({ searchParams }: any) {
     const s = await searchWords(String(q).slice(0, 300)); ai = s.ai;
     const rank = (text: string) => s.words.filter((x) => text.toLowerCase().includes(x));
     if (company) {
-      const rows: any[] = await Talent.find({ visible: true }).populate("user", "name district skills").limit(500).lean();
-      found = rows.filter((r) => r.user).map((r) => ({ id: String(r.user._id), name: r.user.name, about: r.headline, skills: r.user.skills, hits: rank(`${r.headline} ${r.user.skills.join(" ")}`) }));
+      const rows: any[] = await Talent.find({ visible: true }).populate("user", "name district skills sample").limit(500).lean();
+      found = rows.filter((r) => r.user && (!u.guest || r.user.sample)).map((r) => ({ id: String(r.user._id), name: r.user.name, about: r.headline, skills: r.user.skills, hits: rank(`${r.headline} ${r.user.skills.join(" ")}`) }));
     } else {
       const ok = await User.find({ role: "mentor", approved: true }).distinct("_id");
       const rows: any[] = await MentorProfile.find({ user: { $in: ok } }).lean();
