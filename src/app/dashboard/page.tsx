@@ -52,8 +52,8 @@ export default async function Dashboard({ searchParams }: any) {
   await demoPeople();
   const rows: any[] = await Talent.find({ visible: true }).populate("user", "name skills sample").limit(100).lean();
   const people = rows.filter((r) => r.user && (!u.guest || r.user.sample)).slice(0, 12);
-  return <>{head}<section className="space-y-3"><h2 className="text-lg font-semibold">Candidates</h2><div className="grid gap-3 sm:grid-cols-2">{people.map((r) => <div key={String(r._id)} className="card"><h3 className="font-semibold">{r.user.name}</h3><p>{r.headline}</p><p className="text-blue-700">{r.user.skills.join(", ")}</p></div>)}</div></section><p>{u.approved ? "Verified" : "Unverified"} business. {posts.length} posts, {posts.filter((p) => p.deadline > new Date()).length} open, {apps.length} applications.</p>
-    <form action={createPost} className="card grid gap-3 sm:grid-cols-2"><h2 className="text-lg font-semibold sm:col-span-2">Post Opportunity</h2>
+  return <>{head}<section id="candidates" className="scroll-mt-20 space-y-3"><h2 className="text-lg font-semibold">Candidates</h2><div className="grid gap-3 sm:grid-cols-2">{people.map((r) => <div key={String(r._id)} className="card"><h3 className="font-semibold">{r.user.name}</h3><p>{r.headline}</p><p className="text-blue-700">{r.user.skills.join(", ")}</p></div>)}</div></section><p>{u.approved ? "Verified" : "Unverified"} business. {posts.length} posts, {posts.filter((p) => p.deadline > new Date()).length} open, {apps.length} applications.</p>
+    <form id="post" action={createPost} className="scroll-mt-20 card grid gap-3 sm:grid-cols-2"><h2 className="text-lg font-semibold sm:col-span-2">Post Opportunity</h2>
       <input name="title" placeholder="Position name, e.g. Web Developer" required /><select name="type"><option>Internship</option><option>Part-time</option><option>Paid Task</option></select>
       <textarea name="description" placeholder="Description" required className="sm:col-span-2" />
       <input name="pay" type="number" min="0" placeholder="Pay in BDT (0 = unpaid internship)" required /><input name="duration" placeholder="Duration" required />
@@ -63,6 +63,7 @@ export default async function Dashboard({ searchParams }: any) {
       <div className="grid grid-cols-2 gap-3"><label>Min age<input name="minAge" type="number" min="18" defaultValue={18} /></label><label>Max age<input name="maxAge" type="number" min="18" defaultValue={35} /></label></div><label>Deadline (Asia/Dhaka)<input name="deadline" type="datetime-local" required /></label>
       {["core", "bonus"].map((k) => <fieldset key={k}><legend className="font-semibold capitalize">{k} skills</legend>{SKILLS.map((x) => <label key={x} className="mr-3 inline-block"><input type="checkbox" name={k} value={x} /> {x}</label>)}</fieldset>)}
       <button className="btn">Publish</button></form>
+    <h2 id="posts" className="scroll-mt-20 text-lg font-semibold">My posts and applicants</h2>{!posts.length && <p className="card">No posts yet.</p>}
     {posts.map((p) => <section key={String(p._id)} className="card space-y-2"><h3 className="font-semibold">{p.title} ({p.type}, {p.deadline > new Date() ? "Open" : "Closed"})</h3>
       <p>Deadline: {p.deadline.toLocaleString("en-GB", { timeZone: "Asia/Dhaka" })}</p>
       {apps.filter((a) => String(a.post) === String(p._id)).map((a) => <form action={setStatus} key={String(a._id)} className="flex flex-wrap items-center gap-3 border-t pt-2">

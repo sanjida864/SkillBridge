@@ -20,3 +20,13 @@ fieldset{min-width:0}
 main .card a.underline{color:#1d4ed8}
 @media (max-width:640px){main .btn{width:100%;text-align:center}main .card{padding:16px}}
 @media (max-width:640px){html{font-size:14px}h1{font-size:1.35rem!important}}
+aside,aside a,.btn{transition:background-color .35s ease,transform .15s ease}
+.btn:active{transform:scale(.97)}
+html{scroll-behavior:smooth}
+body[data-mode=company] aside{background:#042f2e}
+body[data-mode=company] aside a[aria-current]{background:#0f766e}
+body[data-mode=company] .btn{background:#0f766e}
+body[data-mode=company] .btn:hover{background:#115e59}
+body[data-mode=company] header span.bg-blue-50{background:#ccfbf1;color:#115e59}
+.mode-in{animation:mode .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes mode{from{opacity:0;transform:translateY(14px) scale(.99)}}
